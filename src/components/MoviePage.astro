@@ -1,0 +1,166 @@
+---
+import Header from './Header.astro';
+import { formatRating, watchPlatforms } from '../utils/format';
+import type { Item } from '../lib/catalog';
+
+// Страница фильма/сериала — копия filmomax.ru: hero с бэкдропом, рейтинги,
+// кнопки «Смотреть», инструкция serialmood, возврат к каталогу.
+interface Props {
+  item: Item;
+}
+
+const { item } = Astro.props;
+const platforms = watchPlatforms(item.type, item.slug, item.kp_id);
+const playerDomain = 'serialmood.cc';
+---
+
+<Header />
+
+<main class="min-h-screen">
+  <!-- Hero Section with Backdrop -->
+  <section class="relative min-h-screen flex items-center">
+    <div class="absolute inset-0 z-0">
+      <img
+        src={item.backdrop ?? item.poster ?? '/favicon-192x192.png'}
+        alt={item.title}
+        class="w-full h-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50"></div>
+    </div>
+
+    <div class="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Poster -->
+          <div class="lg:col-span-4 xl:col-span-3">
+            <div class="max-w-sm mx-auto lg:mx-0">
+              <div class="relative group">
+                <img
+                  src={item.poster ?? '/favicon-192x192.png'}
+                  alt={item.title}
+                  width="396"
+                  height="594"
+                  class="w-full rounded-xl shadow-2xl group-hover:scale-105 transition-transform duration-300"
+                  loading="eager"
+                />
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 rounded-xl transition-colors duration-300"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="lg:col-span-8 xl:col-span-9 space-y-6">
+            <div class="space-y-4">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white animate-fade-in">{item.title}</h1>
+              {item.title_en && (
+                <p class="text-xl sm:text-2xl text-gray-300 font-medium animate-slide-up">{item.title_en}</p>
+              )}
+
+              {item.year && (
+                <div class="flex flex-wrap gap-4 text-lg animate-slide-up" style="animation-delay: 100ms">
+                  <span class="text-gray-300">{item.year}</span>
+                </div>
+              )}
+
+              <div class="flex flex-wrap gap-4 animate-slide-up" style="animation-delay: 200ms">
+                {
+                  item.kp !== null && (
+                    <div class="flex items-center space-x-2 px-4 py-2 bg-orange-500/90 backdrop-blur-sm rounded-lg">
+                      <span class="font-bold text-white">КиноПоиск:</span>
+                      <span class="text-xl font-bold text-white">{formatRating(item.kp)}</span>
+                    </div>
+                  )
+                }
+                {
+                  item.imdb !== null && (
+                    <div class="flex items-center space-x-2 px-4 py-2 bg-yellow-500/90 backdrop-blur-sm rounded-lg">
+                      <span class="font-bold text-black">IMDb:</span>
+                      <span class="text-xl font-bold text-black">{formatRating(item.imdb, 1)}</span>
+                    </div>
+                  )
+                }
+              </div>
+            </div>
+
+            {
+              item.desc && (
+                <div class="space-y-4 max-w-4xl animate-slide-up" style="animation-delay: 300ms">
+                  <p class="text-lg text-gray-200 leading-relaxed whitespace-pre-line">{item.desc}</p>
+                </div>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Watch Section -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900/95 backdrop-blur-sm relative">
+    <div class="max-w-4xl mx-auto">
+      <div class="space-y-4">
+        <h2 class="text-xl font-bold text-white mb-4">🎬 Смотреть онлайн бесплатно:</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {
+            platforms.map((p, i) => (
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class={`${p.color} text-white font-semibold py-3 px-4 rounded-lg text-center transition-all duration-200 hover:scale-105 hover:shadow-lg border-l-4 group animate-slide-up`}
+                style={`animation-delay: ${i * 50}ms`}
+              >
+                <div class="flex items-center justify-center space-x-2">
+                  <span class="text-lg">{p.emoji}</span>
+                  <span class="group-hover:text-white transition-colors duration-200">{p.name}</span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="mt-6 p-4 bg-gray-800/50 rounded-lg border border-gray-700">
+          <h3 class="text-lg font-semibold text-primary-400 mb-3">📋 Инструкция {playerDomain}</h3>
+          <ol class="space-y-2 text-gray-300">
+            <li class="flex items-start space-x-2">
+              <span class="bg-primary-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">1</span>
+              <span>Кликни по serialmood.cc и пройди регистрацию</span>
+              <img src="/pic1.png" alt="Кликни по serialmood.cc и пройди регистрацию" class="block" width="396" height="594" loading="lazy" />
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="bg-primary-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">2</span>
+              <span>Подтверди свой E-mail</span>
+              <img src="/pic2.png" alt="Подтверди свой E-mail" class="block" width="396" height="594" loading="lazy" />
+            </li>
+            <li class="flex items-start space-x-2">
+              <span class="bg-primary-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">3</span>
+              <span>Подключи Бот телегам и 3 дня используй сервис</span>
+              <img src="/pic4.png" alt="Подключи Бот телегам и 3 дня используй сервис" class="block" width="396" height="594" loading="lazy" />
+            </li>
+          </ol>
+          <div class="mt-4 p-3 bg-green-900/30 border border-green-700/50 rounded-lg">
+            <p class="text-green-400 text-sm">✅ <strong>Все платформы проверены и безопасны</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Catalog -->
+  <section class="py-8 px-4 sm:px-6 lg:px-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto text-center">
+      <a
+        href="/"
+        class="inline-flex items-center space-x-2 px-6 py-3 bg-primary-600 hover:bg-primary-500 text-white font-semibold rounded-lg transition-colors duration-200 hover:scale-105 transform"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span>Вернуться к каталогу</span>
+      </a>
+    </div>
+  </section>
+</main>

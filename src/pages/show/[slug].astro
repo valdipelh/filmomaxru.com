@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MoviePage from '../../components/MoviePage.astro';
+import { formatRating } from '../../utils/format';
+import { SHOWS } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return SHOWS.map((show) => ({
+    params: { slug: show.slug },
+    props: { show },
+  }));
+}
+
+const { show } = Astro.props;
+
+// SEO в стиле старых сайтов: «Доктор Хаус (House M.D.) - Смотреть сериал онлайн бесплатно | ФильмоМакс»
+const titleParts = [show.title];
+if (show.title_en && show.title_en !== show.title) titleParts.push(`(${show.title_en})`);
+const title = `${titleParts.join(' ')} - Смотреть сериал онлайн бесплатно | ФильмоМакс`;
+
+const ratingParts: string[] = [];
+if (show.kp !== null) ratingParts.push(`КиноПоиск ${formatRating(show.kp)}`);
+if (show.imdb !== null) ratingParts.push(`IMDb ${formatRating(show.imdb, 1)}`);
+const ratingsText = ratingParts.length ? ` Рейтинг: ${ratingParts.join(', ')}.` : '';
+
+const description = `Смотрите сериал "${show.title}"${show.title_en ? ` (${show.title_en})` : ''} онлайн бесплатно в HD качестве.${ratingsText} ${
+  (show.desc ?? 'Выберите удобную платформу для просмотра.').slice(0, 150)
+}...`;
+
+const tvLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'TVSeries',
+  name: show.title,
+  alternateName: show.title_en ?? undefined,
+  description: show.desc ?? undefined,
+  image: show.poster ?? undefined,
+  url: new URL(`/show/${show.slug}/`, Astro.site).href,
+  ...(show.kp !== null && {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: show.kp,
+      bestRating: 10,
+      worstRating: 1,
+    },
+  }),
+  ...(show.kp_id && {
+    sameAs: [`https://www.kinopoisk.ru/series/${show.kp_id}/`],
+  }),
+};
+---
+
+<BaseLayout title={title} description={description} ogImage={show.poster ?? undefined}>
+  <MoviePage item={show} />
+  <script type="application/ld+json" set:html={JSON.stringify(tvLd)} />
+</BaseLayout>

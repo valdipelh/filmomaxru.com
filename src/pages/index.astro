@@ -1,0 +1,48 @@
+---
+import CatalogLayout from '../layouts/CatalogLayout.astro';
+import CatalogHero from '../components/CatalogHero.astro';
+import Features from '../components/Features.astro';
+import MovieCard from '../components/MovieCard.astro';
+import Pagination from '../components/Pagination.astro';
+import {
+  pageSlice,
+  pageRange,
+  catalogTitle,
+  catalogDescription,
+  TOTAL_PAGES,
+  TOTAL_ITEMS,
+  TOTAL_MOVIES,
+  TOTAL_SHOWS,
+} from '../lib/catalog';
+
+const page = 1;
+const pageItems = pageSlice(page);
+const range = pageRange(page);
+---
+
+<CatalogLayout title={catalogTitle(page)} description={catalogDescription(page)}>
+  <CatalogHero movies={TOTAL_MOVIES} shows={TOTAL_SHOWS} />
+
+  <!-- Catalog Grid -->
+  <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-8 text-center">
+        <h2 class="text-3xl font-bold text-white mb-4">🎬 Фильмы и сериалы</h2>
+        <p class="text-gray-400 max-w-2xl mx-auto">
+          Выберите фильм или сериал из нашего каталога и начните просмотр прямо сейчас на любой из доступных платформ.
+          <span class="block mt-2 text-primary-400">
+            Страница {page} из {TOTAL_PAGES} ({range.start}-{range.end} из {TOTAL_ITEMS})
+          </span>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 lg:gap-6">
+        {pageItems.map((item, i) => <MovieCard item={item} delay={(i % 24) * 50} />)}
+      </div>
+
+      <Pagination current={page} total={TOTAL_PAGES} />
+    </div>
+  </section>
+
+  <Features />
+</CatalogLayout>

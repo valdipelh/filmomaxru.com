@@ -1,0 +1,5 @@
+User-agent: *
+Crawl-delay: 10
+Allow: /
+
+Sitemap: https://filmomaxru.com/sitemap-index.xml

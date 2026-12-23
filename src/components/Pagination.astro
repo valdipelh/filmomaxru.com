@@ -1,0 +1,79 @@
+---
+// Пагинация — копия filmomax.ru: Назад / 1 … N-1 N N+1 … Последняя / Вперед
+interface Props {
+  current: number;
+  total: number;
+}
+
+const { current, total } = Astro.props;
+
+const pageHref = (n: number) => (n === 1 ? '/' : `/${n}/`);
+
+// Номера вокруг текущей + первая + последняя (как на старом сайте)
+const numbers: (number | '...')[] = [];
+for (let n = 1; n <= total; n++) {
+  if (n === 1 || n === total || Math.abs(n - current) <= 1) {
+    numbers.push(n);
+  } else if (numbers[numbers.length - 1] !== '...') {
+    numbers.push('...');
+  }
+}
+
+const prev = current > 1 ? current - 1 : null;
+const next = current < total ? current + 1 : null;
+---
+
+<div class="mt-12 flex justify-center">
+  <nav class="flex items-center space-x-2" aria-label="Пагинация">
+    {
+      prev !== null && (
+        <a
+          href={pageHref(prev)}
+          class="flex items-center px-4 py-2 text-sm font-medium text-gray-300 bg-gray-800 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white transition-colors duration-200"
+          aria-label="Предыдущая страница"
+        >
+          <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          Назад
+        </a>
+      )
+    }
+
+    <div class="flex items-center space-x-1">
+      {
+        numbers.map((n) =>
+          n === '...' ? (
+            <span class="px-2 py-2 text-gray-500">...</span>
+          ) : n === current ? (
+            <span class="px-3 py-2 text-sm font-medium text-white bg-primary-600 border border-primary-500 rounded-lg">
+              {n}
+            </span>
+          ) : (
+            <a
+              href={pageHref(n)}
+              class="px-3 py-2 text-sm font-medium text-gray-300 bg-gray-800 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white transition-colors duration-200"
+            >
+              {n}
+            </a>
+          )
+        )
+      }
+    </div>
+
+    {
+      next !== null && (
+        <a
+          href={pageHref(next)}
+          class="flex items-center px-4 py-2 text-sm font-medium text-gray-300 bg-gray-800 border border-gray-700 rounded-lg hover:bg-gray-700 hover:text-white transition-colors duration-200"
+          aria-label="Следующая страница"
+        >
+          Вперед
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      )
+    }
+  </nav>
+</div>

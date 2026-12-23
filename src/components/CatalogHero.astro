@@ -1,0 +1,41 @@
+---
+// Hero-секция каталога — стиль filmomax.ru, тексты объединённого каталога (фильмы + сериалы).
+interface Props {
+  movies: number;
+  shows: number;
+}
+
+const { movies, shows } = Astro.props;
+const total = movies + shows;
+---
+
+<section class="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-primary-900/20 via-transparent to-accent-900/20"></div>
+  <div class="relative max-w-7xl mx-auto text-center">
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 animate-fade-in">
+      <span class="bg-gradient-to-r from-white via-primary-200 to-accent-200 bg-clip-text text-transparent">
+        Смотрите лучшие фильмы и сериалы
+      </span>
+      <br />
+      <span class="text-2xl sm:text-3xl lg:text-4xl text-gray-300 font-medium">совершенно бесплатно</span>
+    </h1>
+    <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8 animate-slide-up">
+      Огромный каталог популярных фильмов и сериалов с возможностью просмотра на разных платформах. Никакой
+      регистрации, никаких подписок - только качественный контент!
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 text-sm text-gray-400 animate-slide-up" style="animation-delay: 200ms">
+      <div class="flex items-center space-x-2">
+        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+        <span>Более {total} фильмов и сериалов</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></span>
+        <span>HD качество</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="w-2 h-2 bg-accent-500 rounded-full animate-pulse"></span>
+        <span>Без рекламы</span>
+      </div>
+    </div>
+  </div>
+</section>

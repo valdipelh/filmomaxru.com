@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+/*
+  Тема скопирована с filmomax.ru 1-в-1:
+  primary = синяя палитра Tailwind, accent = фуксия.
+  Значения извлечены из инлайн-CSS старого сайта.
+*/
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  --color-accent-50: #fdf4ff;
+  --color-accent-100: #fae8ff;
+  --color-accent-200: #f5d0fe;
+  --color-accent-300: #f0abfc;
+  --color-accent-400: #e879f9;
+  --color-accent-500: #d946ef;
+  --color-accent-600: #c026d3;
+  --color-accent-700: #a21caf;
+  --color-accent-800: #86198f;
+  --color-accent-900: #701a75;
+  --color-accent-950: #4a044e;
+
+  /* Анимации со старого сайта */
+  --animate-fade-in: fadeIn 0.5s ease-in-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px #3b82f6;
+  }
+  100% {
+    box-shadow:
+      0 0 20px #3b82f6,
+      0 0 30px #3b82f6;
+  }
+}
+
+/* База со старого сайта: <body class="bg-gray-900 text-gray-100 font-sans antialiased"> */
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-gray-900);
+  color: var(--color-gray-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

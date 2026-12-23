@@ -1,0 +1,36 @@
+# build output
+dist/
+
+# generated content (python3 parser/parse.py)
+src/content/movies.json
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+*.log
+logs/
+
+# environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# astro
+.astro/
+
+# server / deploy info (IP, ssh user, paths) — только локально
+deploy.sh
+
+# важные рабочие скрипты — не публикуем
+parser/
+
+# локальные настройки и кэш инструментов
+.claude/
+
+# копия контента с сервера (public_html, логи, приватные файлы)
+filmomax.ru/

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MoviePage from '../../components/MoviePage.astro';
+import { formatRating } from '../../utils/format';
+import { MOVIES } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return MOVIES.map((movie) => ({
+    params: { slug: movie.slug },
+    props: { movie },
+  }));
+}
+
+const { movie } = Astro.props;
+
+// SEO как на filmomax.ru: «Маска (The Mask) - Смотреть онлайн бесплатно | ФильмоМакс»
+const titleParts = [movie.title];
+if (movie.title_en && movie.title_en !== movie.title) titleParts.push(`(${movie.title_en})`);
+if (movie.year) titleParts.push(`(${movie.year})`);
+const title = `${titleParts.join(' ')} - Смотреть онлайн бесплатно | ФильмоМакс`;
+
+const ratingParts: string[] = [];
+if (movie.kp !== null) ratingParts.push(`КиноПоиск ${formatRating(movie.kp)}`);
+if (movie.imdb !== null) ratingParts.push(`IMDb ${formatRating(movie.imdb, 1)}`);
+const ratingsText = ratingParts.length ? ` Рейтинг: ${ratingParts.join(', ')}.` : '';
+
+const description = `Смотрите фильм "${movie.title}"${movie.title_en ? ` (${movie.title_en})` : ''}${
+  movie.year ? ` (${movie.year})` : ''
+} онлайн бесплатно в HD качестве.${ratingsText} ${movie.desc ?? 'Выберите удобную платформу для просмотра.'}`.slice(
+  0,
+  300,
+);
+
+const movieLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Movie',
+  name: movie.title,
+  alternateName: movie.title_en ?? undefined,
+  description: movie.desc ?? undefined,
+  image: movie.poster ?? undefined,
+  datePublished: movie.year ? String(movie.year) : undefined,
+  url: new URL(`/movie/${movie.slug}/`, Astro.site).href,
+  ...(movie.kp !== null && {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: movie.kp,
+      bestRating: 10,
+      worstRating: 1,
+    },
+  }),
+  ...(movie.kp_id && {
+    sameAs: [`https://www.kinopoisk.ru/film/${movie.kp_id}/`],
+  }),
+};
+---
+
+<BaseLayout title={title} description={description} ogImage={movie.poster ?? undefined}>
+  <MoviePage item={movie} />
+  <script type="application/ld+json" set:html={JSON.stringify(movieLd)} />
+</BaseLayout>

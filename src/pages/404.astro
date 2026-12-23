@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+---
+
+<BaseLayout
+  title="404 - Страница не найдена | ФильмоМакс"
+  description="Страница не найдена. Перейдите в каталог фильмов и сериалов ФильмоМакс."
+>
+  <Header />
+  <main class="min-h-screen flex items-center justify-center px-4">
+    <div class="text-center space-y-6">
+      <h1 class="text-8xl font-bold bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent">
+        404
+      </h1>
+      <p class="text-xl text-gray-300">Страница не найдена</p>
+      <p class="text-gray-400">Возможно, фильм был удалён или ссылка устарела.</p>
+      <a
+        href="/"
+        class="inline-flex items-center space-x-2 px-6 py-3 bg-primary-600 hover:bg-primary-500 text-white font-semibold rounded-lg transition-colors duration-200 hover:scale-105 transform"
+      >
+        <span>Вернуться к каталогу</span>
+      </a>
+    </div>
+  </main>
+</BaseLayout>
